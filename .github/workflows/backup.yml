@@ -1,0 +1,15 @@
+name: Weekly database backup
+# Use a PRIVATE repository: the backup contains donor names and emails.
+on:
+  schedule: [{ cron: '0 2 * * 0' }]
+  workflow_dispatch:
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sudo apt-get install -y postgresql-client >/dev/null
+          pg_dump "${{ secrets.SUPABASE_DB_URL }}" --schema=public --no-owner --no-privileges -f backup.sql
+          gzip backup.sql
+      - uses: actions/upload-artifact@v4
+        with: { name: db-backup, path: backup.sql.gz, retention-days: 30 }

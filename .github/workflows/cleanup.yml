@@ -1,0 +1,11 @@
+name: Delete old donation screenshots
+on:
+  schedule: [{ cron: '30 3 * * *' }]
+  workflow_dispatch:
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -fsS -X POST "${{ secrets.SUPABASE_URL }}/functions/v1/cleanup-proofs" \
+            -H "x-cron-secret: ${{ secrets.CRON_SECRET }}" -H "Content-Type: application/json" -d '{}'

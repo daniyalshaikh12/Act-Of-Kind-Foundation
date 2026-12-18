@@ -1,0 +1,9 @@
+# Public functions do their own checks (Turnstile, admin token, or cron secret).
+[functions.submit-donation]
+verify_jwt = false
+[functions.submit-form]
+verify_jwt = false
+[functions.review-donation]
+verify_jwt = false
+[functions.cleanup-proofs]
+verify_jwt = false
